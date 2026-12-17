@@ -8,13 +8,12 @@ concurrency:
   group: {% raw %}${{ github.workflow }}-${{ github.ref }}{% endraw %}
   cancel-in-progress: true
 env:
-  DEVELOPER_DIR: /Applications/Xcode_15.4.app/Contents/Developer
   MACOSX_DEPLOYMENT_TARGET: 10.15
 
 jobs:
   test-darwin:
     name: pytest on darwin
-    runs-on: macos-14
+    runs-on: macos-latest
     strategy:
       matrix:
         python_version: {{ python_versions | tojson }}
