@@ -136,6 +136,14 @@ github_user:
   type: str
   help: "Your github username or organization"
 
+# Hyphens are kept here, unlike in `project_slug`: `frkl-versions` lives at
+# github.com/<user>/frkl-versions, not .../frkl_versions. PyPI trusted publishing matches
+# this name exactly, so it has to be right.
+github_repo:
+  type: str
+  help: "The name of the GitHub repository (without the user/organization)"
+  default: "{{ project_name|lower|replace(' ', '-') }}"
+
 anaconda_user:
   type: str
   help: "Your anaconda username or organization (optional). Leave empty to skip conda packaging entirely (no conda.recipe/, no conda CI jobs)."
